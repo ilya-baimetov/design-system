@@ -187,6 +187,8 @@
   opacity:1;
   pointer-events:auto;
 }
+/* its own shadow would replace the base focus ring: keep both */
+.vl-scrolltop:focus-visible{box-shadow:var(--vl-ring), var(--vl-shadow)}
 
 /* ---------- Hero ---------- */
 .vl-hero{

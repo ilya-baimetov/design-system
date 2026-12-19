@@ -65,8 +65,9 @@
 .vl-prose p{margin:13px 0}
 .vl-prose .vl-lead, .vl-lead{font-size:var(--vl-fs-lead); line-height:1.55; color:var(--vl-text-muted)}
 /* :not(.vl-btn): a button link in prose keeps its own colours (crimson on crimson was 1.54:1) */
-.vl-prose a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:none; text-underline-offset:2px}
-.vl-prose a:not(.vl-btn):hover{text-decoration:underline}
+/* underlined: crimson alone is 2.49:1 (light) / 1.8:1 (dark) against body text, below the 3:1 a link in text needs (WCAG 1.4.1) */
+.vl-prose a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em}
+.vl-prose a:not(.vl-btn):hover{text-decoration-thickness:2px}
 .vl-prose strong{font-weight:700; color:var(--vl-text)}
 .vl-prose em{font-style:italic}
 

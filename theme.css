@@ -219,8 +219,9 @@
 .vl-prose p{margin:13px 0}
 .vl-prose .vl-lead, .vl-lead{font-size:var(--vl-fs-lead); line-height:1.55; color:var(--vl-text-muted)}
 /* :not(.vl-btn): a button link in prose keeps its own colours (crimson on crimson was 1.54:1) */
-.vl-prose a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:none; text-underline-offset:2px}
-.vl-prose a:not(.vl-btn):hover{text-decoration:underline}
+/* underlined: crimson alone is 2.49:1 (light) / 1.8:1 (dark) against body text, below the 3:1 a link in text needs (WCAG 1.4.1) */
+.vl-prose a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em}
+.vl-prose a:not(.vl-btn):hover{text-decoration-thickness:2px}
 .vl-prose strong{font-weight:700; color:var(--vl-text)}
 .vl-prose em{font-style:italic}
 
@@ -1662,6 +1663,8 @@ table.vl-table--compact thead th{font-size:var(--vl-fs-label)}
   opacity:1;
   pointer-events:auto;
 }
+/* its own shadow would replace the base focus ring: keep both */
+.vl-scrolltop:focus-visible{box-shadow:var(--vl-ring), var(--vl-shadow)}
 
 /* ---------- Hero ---------- */
 .vl-hero{
@@ -2236,6 +2239,7 @@ table.vl-table--compact thead th{font-size:var(--vl-fs-label)}
   box-shadow:var(--vl-shadow-sm);
 }
 .vl-deck__btn:hover{background:var(--vl-surface-3)}
+.vl-deck__btn:focus-visible{box-shadow:var(--vl-ring), var(--vl-shadow-sm)}   /* keep the focus ring over its own shadow */
 
 /* ---------------- Control bar: prev / count / next, PDF notes, present, print ----------------
    <nav class="vl-deck__bar" aria-label="Deck controls">
@@ -2255,7 +2259,7 @@ table.vl-table--compact thead th{font-size:var(--vl-fs-label)}
    slides.js wires the buttons. "notes" toggles .vl-deck--handout (PDF page
    1440x1080 with the note band, or 1440x900 slides only). The bar sits
    outside .vl-deck, so it disappears in Present (full screen) and in print.
-   The tools stay quieter (70%) until hovered or focused, still above 4.5:1; prev / count / next stay full strength. */
+   The tools stay quieter (vl-text-muted) until hovered or focused; prev / count / next stay full strength. */
 .vl-deck__bar{
   position:fixed; z-index:70;
   top:clamp(10px,1.4vw,18px); right:clamp(10px,1.4vw,18px);
@@ -2266,9 +2270,10 @@ table.vl-table--compact thead th{font-size:var(--vl-fs-label)}
 .vl-deck__tools{
   display:flex; align-items:center; gap:2px;
   margin-left:2px; padding-left:4px; border-left:1px solid var(--vl-border);
-  opacity:.7; transition:opacity .2s ease;   /* faint but legible: 5.4:1 or more */
 }
-.vl-deck__bar:hover .vl-deck__tools,.vl-deck__bar:focus-within .vl-deck__tools{opacity:1}
+/* quieter by colour, not opacity: opacity would also fade the solid Print button's fill (2.29:1) */
+.vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid){color:var(--vl-text-muted); transition:color .2s ease}
+.vl-deck__bar:is(:hover,:focus-within) .vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid){color:var(--vl-text-2)}
 .vl-deck__ctl{
   display:inline-flex; align-items:center; justify-content:center; min-width:30px;
   padding:6px 10px; border:0; border-radius:var(--vl-radius-sm);
