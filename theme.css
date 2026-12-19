@@ -220,8 +220,9 @@
 .vl-prose .vl-lead, .vl-lead{font-size:var(--vl-fs-lead); line-height:1.55; color:var(--vl-text-muted)}
 /* :not(.vl-btn): a button link in prose keeps its own colours (crimson on crimson was 1.54:1) */
 /* underlined: crimson alone is 2.49:1 (light) / 1.8:1 (dark) against body text, below the 3:1 a link in text needs (WCAG 1.4.1) */
-.vl-prose a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em}
-.vl-prose a:not(.vl-btn):hover{text-decoration-thickness:2px}
+/* :where() keeps this at (0,1,1), so component link rules (.vl-meta dd a, sup.vl-cite a) still win */
+:where(.vl-prose) a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em}
+:where(.vl-prose) a:not(.vl-btn):hover{text-decoration-thickness:2px}
 .vl-prose strong{font-weight:700; color:var(--vl-text)}
 .vl-prose em{font-style:italic}
 
@@ -247,7 +248,8 @@ a:not(.vl-btn):hover{text-decoration:underline}
 /* ---------- Line length and wrapping (2026-12-11 legibility pass) ----------
    Running text stops near 75 characters (--vl-measure), not at the 880px
    container; headings and leads balance their lines, paragraphs avoid orphans. */
-.vl-prose :is(p,ul,ol,blockquote,dl){max-width:var(--vl-measure)}
+/* plain text only: component lists (.vl-steps, .vl-timeline, .vl-glossary, .vl-meta, .vl-sources ol) keep their width */
+.vl-prose :is(p,ul,ol,blockquote,dl):not([class*="vl-"]),.vl-prose .vl-lead{max-width:var(--vl-measure)}
 .vl-prose :is(h1,h2,h3,h4,h5,h6),.vl-lead{text-wrap:balance}
 .vl-prose :is(p:not(.vl-lead),li){text-wrap:pretty}
 
@@ -791,7 +793,7 @@ sup.vl-cite a:hover{text-decoration:underline}
    ============================================================ */
 .vl-chart{
   --vl-chart-label:11em;   /* label column width            */
-  --vl-chart-val:4.75em;   /* room right of the plot for values */
+  --vl-chart-val:6em;      /* room right of the plot for values (a 13.5px figure plus its qualifier tag) */
   --vl-chart-row:30px;     /* row height                    */
   --vl-chart-bar:16px;     /* bar thickness                 */
   --vl-chart-dot:13px;     /* dot size                      */
@@ -873,7 +875,7 @@ sup.vl-cite a:hover{text-decoration:underline}
 }
 .vl-chart .vl-legend{grid-column:1 / -1}
 @media (max-width:560px){
-  .vl-chart{--vl-chart-label:7.5em; --vl-chart-val:4em; font-size:var(--vl-fs-label)}
+  .vl-chart{--vl-chart-label:7.5em; --vl-chart-val:5.25em; font-size:var(--vl-fs-label)}
 }
 
 /* ============================================================
@@ -2272,8 +2274,8 @@ table.vl-table--compact thead th{font-size:var(--vl-fs-label)}
   margin-left:2px; padding-left:4px; border-left:1px solid var(--vl-border);
 }
 /* quieter by colour, not opacity: opacity would also fade the solid Print button's fill (2.29:1) */
-.vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid){color:var(--vl-text-muted); transition:color .2s ease}
-.vl-deck__bar:is(:hover,:focus-within) .vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid){color:var(--vl-text-2)}
+.vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid,[aria-pressed="true"]){color:var(--vl-text-muted); transition:color .2s ease}
+.vl-deck__bar:is(:hover,:focus-within) .vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid,[aria-pressed="true"]){color:var(--vl-text-2)}
 .vl-deck__ctl{
   display:inline-flex; align-items:center; justify-content:center; min-width:30px;
   padding:6px 10px; border:0; border-radius:var(--vl-radius-sm);

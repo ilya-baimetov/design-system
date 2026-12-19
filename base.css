@@ -66,8 +66,9 @@
 .vl-prose .vl-lead, .vl-lead{font-size:var(--vl-fs-lead); line-height:1.55; color:var(--vl-text-muted)}
 /* :not(.vl-btn): a button link in prose keeps its own colours (crimson on crimson was 1.54:1) */
 /* underlined: crimson alone is 2.49:1 (light) / 1.8:1 (dark) against body text, below the 3:1 a link in text needs (WCAG 1.4.1) */
-.vl-prose a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em}
-.vl-prose a:not(.vl-btn):hover{text-decoration-thickness:2px}
+/* :where() keeps this at (0,1,1), so component link rules (.vl-meta dd a, sup.vl-cite a) still win */
+:where(.vl-prose) a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em}
+:where(.vl-prose) a:not(.vl-btn):hover{text-decoration-thickness:2px}
 .vl-prose strong{font-weight:700; color:var(--vl-text)}
 .vl-prose em{font-style:italic}
 
@@ -93,7 +94,8 @@ a:not(.vl-btn):hover{text-decoration:underline}
 /* ---------- Line length and wrapping (2026-12-11 legibility pass) ----------
    Running text stops near 75 characters (--vl-measure), not at the 880px
    container; headings and leads balance their lines, paragraphs avoid orphans. */
-.vl-prose :is(p,ul,ol,blockquote,dl){max-width:var(--vl-measure)}
+/* plain text only: component lists (.vl-steps, .vl-timeline, .vl-glossary, .vl-meta, .vl-sources ol) keep their width */
+.vl-prose :is(p,ul,ol,blockquote,dl):not([class*="vl-"]),.vl-prose .vl-lead{max-width:var(--vl-measure)}
 .vl-prose :is(h1,h2,h3,h4,h5,h6),.vl-lead{text-wrap:balance}
 .vl-prose :is(p:not(.vl-lead),li){text-wrap:pretty}
 

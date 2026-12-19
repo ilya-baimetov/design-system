@@ -526,7 +526,7 @@ sup.vl-cite a:hover{text-decoration:underline}
    ============================================================ */
 .vl-chart{
   --vl-chart-label:11em;   /* label column width            */
-  --vl-chart-val:4.75em;   /* room right of the plot for values */
+  --vl-chart-val:6em;      /* room right of the plot for values (a 13.5px figure plus its qualifier tag) */
   --vl-chart-row:30px;     /* row height                    */
   --vl-chart-bar:16px;     /* bar thickness                 */
   --vl-chart-dot:13px;     /* dot size                      */
@@ -608,7 +608,7 @@ sup.vl-cite a:hover{text-decoration:underline}
 }
 .vl-chart .vl-legend{grid-column:1 / -1}
 @media (max-width:560px){
-  .vl-chart{--vl-chart-label:7.5em; --vl-chart-val:4em; font-size:var(--vl-fs-label)}
+  .vl-chart{--vl-chart-label:7.5em; --vl-chart-val:5.25em; font-size:var(--vl-fs-label)}
 }
 
 /* ============================================================

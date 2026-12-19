@@ -366,8 +366,8 @@
   margin-left:2px; padding-left:4px; border-left:1px solid var(--vl-border);
 }
 /* quieter by colour, not opacity: opacity would also fade the solid Print button's fill (2.29:1) */
-.vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid){color:var(--vl-text-muted); transition:color .2s ease}
-.vl-deck__bar:is(:hover,:focus-within) .vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid){color:var(--vl-text-2)}
+.vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid,[aria-pressed="true"]){color:var(--vl-text-muted); transition:color .2s ease}
+.vl-deck__bar:is(:hover,:focus-within) .vl-deck__tools .vl-deck__ctl:not(.vl-deck__ctl--solid,[aria-pressed="true"]){color:var(--vl-text-2)}
 .vl-deck__ctl{
   display:inline-flex; align-items:center; justify-content:center; min-width:30px;
   padding:6px 10px; border:0; border-radius:var(--vl-radius-sm);
