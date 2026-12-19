@@ -5,13 +5,30 @@
    3-line init snippet that respects OS preference + localStorage).
    This file is first in the bundle, so the font @import stays valid.
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* Inter, self-hosted (OFL, rsms/inter 4.1, Latin subset, variable wght + opsz; licence in fonts/OFL.txt).
+   Google Fonts strips the character variants, and cv08 (capital I with serifs) is what keeps "AI" from reading as "Al".
+   Keep fonts/ beside theme.css. When theme.css is inlined into a single-file page the relative file is missing,
+   so the second source loads the same file from vibeloom.ai. That works cross-origin only because the vibeloom.ai
+   zone sends Access-Control-Allow-Origin: * on /assets/fonts/* (Cloudflare Transform Rule "CORS for self-hosted fonts"). */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("fonts/inter-latin.woff2") format("woff2"), url("https://vibeloom.ai/assets/fonts/inter-latin.woff2") format("woff2")}
 
 :root{
   /* ---- type ---- */
   --vl-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --vl-font-display: "Oswald", "Arial Narrow", "Helvetica Neue Condensed", Impact, var(--vl-font-sans);
-  --vl-font-mono: "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  --vl-font-mono: "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Consolas, monospace;   /* code only: figures are Inter 600 tabular */
+  --vl-font-features: "cv08";   /* Inter: serifed capital I, so AI / Al and Ilya / llya differ */
+
+  /* ---- type scale (2026-12-11 legibility pass) ----
+     Nothing smaller than --vl-fs-label; Oswald only at 13.5px and up, uppercase, tracked.
+     Headings keep their display sizes. */
+  --vl-fs-label: 13.5px;   /* kickers, tags, captions, sources, chart text */
+  --vl-fs-small: 15px;     /* meta, notes, nav, tables, footer */
+  --vl-fs-body:  17px;     /* running text, line-height 1.6 */
+  --vl-fs-lead:  19px;     /* leads, short prose blocks */
 
   /* ---- brand: VibeLoom crimson ---- */
   --vl-crimson:      #e84057;
@@ -32,9 +49,10 @@
   --vl-text:           #0a0a0a;
   --vl-text-2:         #2a2a2a;
   --vl-text-muted:     #5a5a5a;
-  --vl-text-faint:     #707070;
+  --vl-text-faint:     #696969;   /* 4.6:1 or more on every surface, brand-soft included */
   --vl-border:         #e6e4e0;
   --vl-border-strong:  #d6d3cd;
+  --vl-border-control: #8a8780;   /* outlines that identify a control (ghost buttons, inputs): 3:1 or more */
 
   /* ---- effects ---- */
   --vl-edge:      #5a5a5a;          /* diagram connectors */
@@ -43,7 +61,7 @@
   --vl-radius-lg: 6px;
   --vl-shadow:    0 1px 2px rgba(10,10,10,.05), 0 6px 18px rgba(10,10,10,.08);
   --vl-shadow-sm: 0 1px 2px rgba(10,10,10,.06);
-  --vl-ring:      0 0 0 3px rgba(232,64,87,.40);   /* focus-visible ring */
+  --vl-ring:      0 0 0 2px var(--vl-surface), 0 0 0 4px var(--vl-brand);   /* focus-visible ring: a page-colour gap, then solid crimson (3:1 or more on every surface) */
 
   /* ---- spacing scale ---- */
   --vl-space-1:4px;  --vl-space-2:8px;  --vl-space-3:12px; --vl-space-4:16px;
@@ -52,6 +70,7 @@
   /* ---- layout ---- */
   --vl-maxw:       880px;
   --vl-sidebar-w:  296px;
+  --vl-measure:    720px;   /* running-text line length: about 75 characters at 17px */
 
   /* ---- diagram category palette (rendered on a light canvas in BOTH themes) ----
      bg = light fill · ac = stroke / solid fill · tx = dark text on light fill   */
@@ -92,14 +111,15 @@
   --vl-text:           #f4f2ef;
   --vl-text-2:         #d4d2ce;
   --vl-text-muted:     #a8a59f;
-  --vl-text-faint:     #87847d;
+  --vl-text-faint:     #8c8982;
   --vl-border:         #2a2a2a;
   --vl-border-strong:  #3a3a3a;
+  --vl-border-control: #6e6b65;
 
   --vl-edge:      #8a877f;
   --vl-shadow:    0 1px 2px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.55);
   --vl-shadow-sm: 0 1px 2px rgba(0,0,0,.5);
-  --vl-ring:      0 0 0 3px rgba(255,84,104,.45);
+  --vl-ring:      0 0 0 2px var(--vl-surface), 0 0 0 4px var(--vl-brand);
 
   color-scheme: dark;
 }
@@ -117,9 +137,10 @@
   --vl-brand-soft:var(--vl-crimson-soft); --vl-brand-text:#9b1f38; --vl-on-brand:#ffffff;
   --vl-surface:#ffffff; --vl-surface-2:#f7f7f6; --vl-surface-3:#efeeec;
   --vl-surface-invert:#0a0a0a; --vl-on-invert:#f4f2ef;
-  --vl-text:#0a0a0a; --vl-text-2:#2a2a2a; --vl-text-muted:#5a5a5a; --vl-text-faint:#707070;
-  --vl-border:#e6e4e0; --vl-border-strong:#d6d3cd; --vl-edge:#5a5a5a;
+  --vl-text:#0a0a0a; --vl-text-2:#2a2a2a; --vl-text-muted:#5a5a5a; --vl-text-faint:#696969;
+  --vl-border:#e6e4e0; --vl-border-strong:#d6d3cd; --vl-border-control:#8a8780; --vl-edge:#5a5a5a;
   --vl-shadow:0 1px 2px rgba(10,10,10,.05), 0 6px 18px rgba(10,10,10,.08);
   --vl-shadow-sm:0 1px 2px rgba(10,10,10,.06);
+  --vl-ring:0 0 0 2px var(--vl-surface), 0 0 0 4px var(--vl-brand);
   color-scheme:light;
 }

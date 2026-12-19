@@ -9,6 +9,7 @@ A small, token-driven CSS design system — **crimson + cool greys, light & dark
 | File | What it is |
 |---|---|
 | `tokens.css` | Design tokens — color, type, spacing, shadow, radius — for light and `[data-theme="dark"]`. Imports the fonts. **Load first.** |
+| `fonts/` | `inter-latin.woff2`, self-hosted Inter (OFL, licence in `fonts/OFL.txt`). Keep it beside `theme.css`. |
 | `base.css` | Safe reset, `.vl-page` (theme surface + type for `<body>`), and `.vl-prose` content typography. |
 | `components.css` | Buttons, callouts, tables, cards, pills, code, figures + diagram primitives, sources, kbd, tags. |
 | `layout.css` + `layout.js` | Container, doc+sidebar layout, hero, band/part-divider, grids, utilities; + progress / mobile-drawer / scroll-spy / theme JS. |
@@ -38,7 +39,7 @@ Or cherry-pick modules (always include `tokens.css` first):
 <!-- add layout.css / slides.css only where needed -->
 ```
 
-Fonts (Oswald / Inter / JetBrains Mono) load automatically via an `@import` at the top of `tokens.css`. To go fully offline, swap that `@import` for local `@font-face` rules.
+Oswald and JetBrains Mono load from Google Fonts via the `@import` at the top of `tokens.css`. Inter is self-hosted from `fonts/inter-latin.woff2`, because Google Fonts strips the character variants and `cv08` (the serifed capital I) is what keeps “AI” from reading as “Al”. When `theme.css` is inlined into a single-file page, the `@font-face` falls back to the same file at `https://vibeloom.ai/assets/fonts/inter-latin.woff2`. Browsers accept that cross-origin font only because the vibeloom.ai zone sends `Access-Control-Allow-Origin: *` on `/assets/fonts/*` (Cloudflare Response Header Transform Rule “CORS for self-hosted fonts”); remove that rule and single-file pages drop to system fonts. To go fully offline, swap the `@import` for local `@font-face` rules too.
 
 ## Dark mode
 
@@ -48,10 +49,33 @@ Set `data-theme="dark"` on `<html>`. `layout.js` and `slides.js` define `window.
 <script>
   (function(){var t=localStorage.getItem('vl-theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;})();
 </script>
-<button onclick="vlToggleTheme()">Toggle theme</button>
+<button class="vl-theme-toggle" type="button" onclick="vlToggleTheme()" aria-label="Toggle dark theme">
+  <svg class="vl-icon vl-theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+  <svg class="vl-icon vl-theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
 ```
 
 Diagrams (`.vl-figure`) and code blocks render on fixed light/dark "islands" in both themes for legibility.
+
+## Typography
+
+- **Scale tokens, never ad-hoc sizes:** `--vl-fs-label` 13.5px (kickers, tags, captions, sources, chart text: the floor, nothing smaller), `--vl-fs-small` 15px (meta, notes, nav, tables, footer), `--vl-fs-body` 17px (running text, line-height 1.6), `--vl-fs-lead` 19px (leads, short prose blocks). Headings keep their display sizes.
+- **Oswald only at 13.5px and up**, uppercase and tracked. Any label smaller than that would be Inter, but nothing is smaller.
+- **Inter with `cv08`:** `.vl-page` sets `font-feature-settings:var(--vl-font-features)` and `font-optical-sizing:auto`.
+- **Line length:** running text in `.vl-prose` stops at `--vl-measure` (720px, about 75 characters), not at the 880px `--vl-maxw`. Headings and leads use `text-wrap:balance`, paragraphs `text-wrap:pretty`.
+- **Numbers** (`.vl-num`, chart values and ticks, timeline dates, counts) are Inter 600 or 400 with `font-variant-numeric:tabular-nums`. Mono is for code.
+- **Small text** (notes, sources, h6, fine print) is `--vl-text-muted`, not `--vl-text-faint`.
+- **Buttons** are 15px (`--sm` 14px, `--lg` 17px). The **theme toggle** is `.vl-theme-toggle`, a round 36px icon button showing a moon in light mode and a sun in dark mode; never a text label. `.vl-theme-btn` is deprecated.
+- SVG diagram text (`.dg-t-*` inside `.vl-figure`) is drawn in viewBox units and keeps its sizes, so existing diagrams do not overflow their boxes.
+- Before shipping, check computed styles: no HTML text under 13.5px, no Oswald under 13.5px; then contrast in both themes.
+
+## Contrast
+
+Every text token meets WCAG AA (4.5:1) on the surfaces it is used on, in both themes. Check a new pair before adding it.
+
+- Small white text goes on `--vl-brand-strong` (5.16:1), never on `--vl-brand` (3.96:1 light, 3.12:1 dark). `--vl-brand` is for large text, marks and rules.
+- Focus is `--vl-ring`: a 2px page-colour gap, then a solid 2px `--vl-brand` ring (3:1 or more on every surface).
+- Outlines that identify a control (ghost buttons, text fields) use `--vl-border-control` (3:1 or more). `--vl-border` and `--vl-border-strong` are decorative hairlines.
 
 ## Diagrams
 
@@ -85,7 +109,7 @@ Pitch additions: `--dense` (assertion + evidence, backup slides), `--wide` (full
 
 ## Component cheat-sheet
 
-- **Buttons:** `.vl-btn` + `--solid` / `--ghost` / `--ink` / `--sm` / `--lg`
+- **Buttons:** `.vl-btn` + `--solid` / `--ghost` / `--ink` / `--sm` / `--lg`; theme toggle `.vl-theme-toggle` (moon / sun icons)
 - **Labels:** `.vl-kicker`, `.vl-eyebrow`
 - **Callouts:** `.vl-callout` + `--take` / `--pitfall` / `--key` / `--def` / `--note` (with `.vl-callout__head` + `.vl-callout__icon`)
 - **Tables:** `.vl-table-wrap` > `table.vl-table` (or any `table` inside `.vl-prose`); cell marks `.vl-yes` / `.vl-no` / `.vl-maybe`, `.vl-num`
