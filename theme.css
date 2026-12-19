@@ -16,7 +16,8 @@
 /* Inter, self-hosted (OFL, rsms/inter 4.1, Latin subset, variable wght + opsz; licence in fonts/OFL.txt).
    Google Fonts strips the character variants, and cv08 (capital I with serifs) is what keeps "AI" from reading as "Al".
    Keep fonts/ beside theme.css. When theme.css is inlined into a single-file page the relative file is missing,
-   so the second source loads the same file from vibeloom.ai. */
+   so the second source loads the same file from vibeloom.ai. That works cross-origin only because the vibeloom.ai
+   zone sends Access-Control-Allow-Origin: * on /assets/fonts/* (Cloudflare Transform Rule "CORS for self-hosted fonts"). */
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
   src:url("fonts/inter-latin.woff2") format("woff2"), url("https://vibeloom.ai/assets/fonts/inter-latin.woff2") format("woff2")}
 

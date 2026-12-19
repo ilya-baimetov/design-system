@@ -39,7 +39,7 @@ Or cherry-pick modules (always include `tokens.css` first):
 <!-- add layout.css / slides.css only where needed -->
 ```
 
-Oswald and JetBrains Mono load from Google Fonts via the `@import` at the top of `tokens.css`. Inter is self-hosted from `fonts/inter-latin.woff2`, because Google Fonts strips the character variants and `cv08` (the serifed capital I) is what keeps “AI” from reading as “Al”. When `theme.css` is inlined into a single-file page, the `@font-face` falls back to the same file at `https://vibeloom.ai/assets/fonts/inter-latin.woff2`. To go fully offline, swap the `@import` for local `@font-face` rules too.
+Oswald and JetBrains Mono load from Google Fonts via the `@import` at the top of `tokens.css`. Inter is self-hosted from `fonts/inter-latin.woff2`, because Google Fonts strips the character variants and `cv08` (the serifed capital I) is what keeps “AI” from reading as “Al”. When `theme.css` is inlined into a single-file page, the `@font-face` falls back to the same file at `https://vibeloom.ai/assets/fonts/inter-latin.woff2`. Browsers accept that cross-origin font only because the vibeloom.ai zone sends `Access-Control-Allow-Origin: *` on `/assets/fonts/*` (Cloudflare Response Header Transform Rule “CORS for self-hosted fonts”); remove that rule and single-file pages drop to system fonts. To go fully offline, swap the `@import` for local `@font-face` rules too.
 
 ## Dark mode
 
