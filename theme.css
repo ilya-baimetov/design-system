@@ -38,9 +38,10 @@
   --vl-text:           #0a0a0a;
   --vl-text-2:         #2a2a2a;
   --vl-text-muted:     #5a5a5a;
-  --vl-text-faint:     #707070;
+  --vl-text-faint:     #696969;   /* 4.6:1 or more on every surface, brand-soft included */
   --vl-border:         #e6e4e0;
   --vl-border-strong:  #d6d3cd;
+  --vl-border-control: #8a8780;   /* outlines that identify a control (ghost buttons, inputs): 3:1 or more */
 
   /* ---- effects ---- */
   --vl-edge:      #5a5a5a;          /* diagram connectors */
@@ -49,7 +50,7 @@
   --vl-radius-lg: 6px;
   --vl-shadow:    0 1px 2px rgba(10,10,10,.05), 0 6px 18px rgba(10,10,10,.08);
   --vl-shadow-sm: 0 1px 2px rgba(10,10,10,.06);
-  --vl-ring:      0 0 0 3px rgba(232,64,87,.40);   /* focus-visible ring */
+  --vl-ring:      0 0 0 2px var(--vl-surface), 0 0 0 4px var(--vl-brand);   /* focus-visible ring: a page-colour gap, then solid crimson (3:1 or more on every surface) */
 
   /* ---- spacing scale ---- */
   --vl-space-1:4px;  --vl-space-2:8px;  --vl-space-3:12px; --vl-space-4:16px;
@@ -98,14 +99,15 @@
   --vl-text:           #f4f2ef;
   --vl-text-2:         #d4d2ce;
   --vl-text-muted:     #a8a59f;
-  --vl-text-faint:     #87847d;
+  --vl-text-faint:     #8c8982;
   --vl-border:         #2a2a2a;
   --vl-border-strong:  #3a3a3a;
+  --vl-border-control: #6e6b65;
 
   --vl-edge:      #8a877f;
   --vl-shadow:    0 1px 2px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.55);
   --vl-shadow-sm: 0 1px 2px rgba(0,0,0,.5);
-  --vl-ring:      0 0 0 3px rgba(255,84,104,.45);
+  --vl-ring:      0 0 0 2px var(--vl-surface), 0 0 0 4px var(--vl-brand);
 
   color-scheme: dark;
 }
@@ -123,10 +125,11 @@
   --vl-brand-soft:var(--vl-crimson-soft); --vl-brand-text:#9b1f38; --vl-on-brand:#ffffff;
   --vl-surface:#ffffff; --vl-surface-2:#f7f7f6; --vl-surface-3:#efeeec;
   --vl-surface-invert:#0a0a0a; --vl-on-invert:#f4f2ef;
-  --vl-text:#0a0a0a; --vl-text-2:#2a2a2a; --vl-text-muted:#5a5a5a; --vl-text-faint:#707070;
-  --vl-border:#e6e4e0; --vl-border-strong:#d6d3cd; --vl-edge:#5a5a5a;
+  --vl-text:#0a0a0a; --vl-text-2:#2a2a2a; --vl-text-muted:#5a5a5a; --vl-text-faint:#696969;
+  --vl-border:#e6e4e0; --vl-border-strong:#d6d3cd; --vl-border-control:#8a8780; --vl-edge:#5a5a5a;
   --vl-shadow:0 1px 2px rgba(10,10,10,.05), 0 6px 18px rgba(10,10,10,.08);
   --vl-shadow-sm:0 1px 2px rgba(10,10,10,.06);
+  --vl-ring:0 0 0 2px var(--vl-surface), 0 0 0 4px var(--vl-brand);
   color-scheme:light;
 }
 
@@ -154,7 +157,7 @@
   text-rendering:optimizeLegibility;
 }
 
-::selection{background:var(--vl-brand); color:var(--vl-on-brand)}
+::selection{background:var(--vl-brand-strong); color:var(--vl-on-brand)}
 
 /* Accessible focus ring on interactive elements */
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
@@ -196,8 +199,9 @@
 
 .vl-prose p{margin:13px 0}
 .vl-prose .vl-lead, .vl-lead{font-size:18px; line-height:1.6; color:var(--vl-text-muted)}
-.vl-prose a{color:var(--vl-brand-text); text-decoration:none; text-underline-offset:2px}
-.vl-prose a:hover{text-decoration:underline}
+/* :not(.vl-btn): a button link in prose keeps its own colours (crimson on crimson was 1.54:1) */
+.vl-prose a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:none; text-underline-offset:2px}
+.vl-prose a:not(.vl-btn):hover{text-decoration:underline}
 .vl-prose strong{font-weight:700; color:var(--vl-text)}
 .vl-prose em{font-style:italic}
 
@@ -218,7 +222,7 @@
 .vl-prose sub,.vl-prose sup{font-size:.72em; line-height:0}
 
 a{color:var(--vl-brand-text)}                 /* links outside prose, too */
-a:hover{text-decoration:underline}
+a:not(.vl-btn):hover{text-decoration:underline}
 
 /* --- course migration additions --- */
 .vl-prose h2,.vl-prose h3{scroll-margin-top:24px}
@@ -266,11 +270,12 @@ a:hover{text-decoration:underline}
   background:var(--vl-brand-strong); color:var(--vl-on-brand);
   border-color:var(--vl-brand-strong);
 }
-.vl-btn--solid:hover{background:var(--vl-brand); border-color:var(--vl-brand)}
+/* hover darkens: white on the lighter vl-brand would fall below AA (3.96:1 light, 3.12:1 dark) */
+.vl-btn--solid:hover{background-image:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15))}
 
 .vl-btn--ghost{
   background:transparent; color:var(--vl-text);
-  border-color:var(--vl-border-strong);
+  border-color:var(--vl-border-control);
 }
 .vl-btn--ghost:hover{background:var(--vl-surface-2); border-color:var(--vl-text-muted)}
 
@@ -353,12 +358,12 @@ a:hover{text-decoration:underline}
 
 /* --def : definition */
 .vl-callout--def{border-left-color:var(--vl-text-2); background:var(--vl-surface-2)}
-.vl-callout--def .vl-callout__icon{background:var(--vl-text-2)}
+.vl-callout--def .vl-callout__icon{background:var(--vl-text-2); color:var(--vl-surface)}   /* text-2 turns light in dark mode */
 .vl-callout--def .vl-callout__head{color:var(--vl-text-2)}
 
 /* --note : aside */
 .vl-callout--note{border-left-color:var(--vl-text-faint); background:var(--vl-surface-2)}
-.vl-callout--note .vl-callout__icon{background:var(--vl-text-faint)}
+.vl-callout--note .vl-callout__icon{background:var(--vl-text-faint); color:var(--vl-surface)}
 .vl-callout--note .vl-callout__head{color:var(--vl-text-muted)}
 
 /* ============================================================
@@ -1358,7 +1363,7 @@ table.vl-table--compact thead th{font-size:11px}
   min-height:4.8em; padding:var(--vl-space-2) var(--vl-space-3);
   font-family:var(--vl-font-sans); font-size:14.5px; line-height:1.5;
   color:var(--vl-text); background:var(--vl-surface);
-  border:1px solid var(--vl-border-strong); border-radius:var(--vl-radius);
+  border:1px solid var(--vl-border-control); border-radius:var(--vl-radius);
   resize:vertical; field-sizing:content;
 }
 .vl-field__input::placeholder{color:var(--vl-text-faint)}
@@ -1897,7 +1902,7 @@ table.vl-table--compact thead th{font-size:11px}
   letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--vl-on-brand);
-  background:var(--vl-brand);
+  background:var(--vl-brand-strong);   /* small white text: 5.16:1 (on vl-brand it was 3.96:1 / 3.12:1) */
   padding:.3em .7em;
   border-radius:var(--vl-radius-sm);
 }
@@ -2198,7 +2203,7 @@ table.vl-table--compact thead th{font-size:11px}
    slides.js wires the buttons. "notes" toggles .vl-deck--handout (PDF page
    1440x1080 with the note band, or 1440x900 slides only). The bar sits
    outside .vl-deck, so it disappears in Present (full screen) and in print.
-   The tools stay faint until hovered or focused; prev / count / next stay legible. */
+   The tools stay quieter (70%) until hovered or focused, still above 4.5:1; prev / count / next stay full strength. */
 .vl-deck__bar{
   position:fixed; z-index:70;
   top:clamp(10px,1.4vw,18px); right:clamp(10px,1.4vw,18px);
@@ -2209,7 +2214,7 @@ table.vl-table--compact thead th{font-size:11px}
 .vl-deck__tools{
   display:flex; align-items:center; gap:2px;
   margin-left:2px; padding-left:4px; border-left:1px solid var(--vl-border);
-  opacity:.45; transition:opacity .2s ease;
+  opacity:.7; transition:opacity .2s ease;   /* faint but legible: 5.4:1 or more */
 }
 .vl-deck__bar:hover .vl-deck__tools,.vl-deck__bar:focus-within .vl-deck__tools{opacity:1}
 .vl-deck__ctl{

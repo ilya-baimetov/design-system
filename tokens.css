@@ -32,9 +32,10 @@
   --vl-text:           #0a0a0a;
   --vl-text-2:         #2a2a2a;
   --vl-text-muted:     #5a5a5a;
-  --vl-text-faint:     #707070;
+  --vl-text-faint:     #696969;   /* 4.6:1 or more on every surface, brand-soft included */
   --vl-border:         #e6e4e0;
   --vl-border-strong:  #d6d3cd;
+  --vl-border-control: #8a8780;   /* outlines that identify a control (ghost buttons, inputs): 3:1 or more */
 
   /* ---- effects ---- */
   --vl-edge:      #5a5a5a;          /* diagram connectors */
@@ -43,7 +44,7 @@
   --vl-radius-lg: 6px;
   --vl-shadow:    0 1px 2px rgba(10,10,10,.05), 0 6px 18px rgba(10,10,10,.08);
   --vl-shadow-sm: 0 1px 2px rgba(10,10,10,.06);
-  --vl-ring:      0 0 0 3px rgba(232,64,87,.40);   /* focus-visible ring */
+  --vl-ring:      0 0 0 2px var(--vl-surface), 0 0 0 4px var(--vl-brand);   /* focus-visible ring: a page-colour gap, then solid crimson (3:1 or more on every surface) */
 
   /* ---- spacing scale ---- */
   --vl-space-1:4px;  --vl-space-2:8px;  --vl-space-3:12px; --vl-space-4:16px;
@@ -92,14 +93,15 @@
   --vl-text:           #f4f2ef;
   --vl-text-2:         #d4d2ce;
   --vl-text-muted:     #a8a59f;
-  --vl-text-faint:     #87847d;
+  --vl-text-faint:     #8c8982;
   --vl-border:         #2a2a2a;
   --vl-border-strong:  #3a3a3a;
+  --vl-border-control: #6e6b65;
 
   --vl-edge:      #8a877f;
   --vl-shadow:    0 1px 2px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.55);
   --vl-shadow-sm: 0 1px 2px rgba(0,0,0,.5);
-  --vl-ring:      0 0 0 3px rgba(255,84,104,.45);
+  --vl-ring:      0 0 0 2px var(--vl-surface), 0 0 0 4px var(--vl-brand);
 
   color-scheme: dark;
 }
@@ -117,9 +119,10 @@
   --vl-brand-soft:var(--vl-crimson-soft); --vl-brand-text:#9b1f38; --vl-on-brand:#ffffff;
   --vl-surface:#ffffff; --vl-surface-2:#f7f7f6; --vl-surface-3:#efeeec;
   --vl-surface-invert:#0a0a0a; --vl-on-invert:#f4f2ef;
-  --vl-text:#0a0a0a; --vl-text-2:#2a2a2a; --vl-text-muted:#5a5a5a; --vl-text-faint:#707070;
-  --vl-border:#e6e4e0; --vl-border-strong:#d6d3cd; --vl-edge:#5a5a5a;
+  --vl-text:#0a0a0a; --vl-text-2:#2a2a2a; --vl-text-muted:#5a5a5a; --vl-text-faint:#696969;
+  --vl-border:#e6e4e0; --vl-border-strong:#d6d3cd; --vl-border-control:#8a8780; --vl-edge:#5a5a5a;
   --vl-shadow:0 1px 2px rgba(10,10,10,.05), 0 6px 18px rgba(10,10,10,.08);
   --vl-shadow-sm:0 1px 2px rgba(10,10,10,.06);
+  --vl-ring:0 0 0 2px var(--vl-surface), 0 0 0 4px var(--vl-brand);
   color-scheme:light;
 }

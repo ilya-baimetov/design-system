@@ -53,6 +53,14 @@ Set `data-theme="dark"` on `<html>`. `layout.js` and `slides.js` define `window.
 
 Diagrams (`.vl-figure`) and code blocks render on fixed light/dark "islands" in both themes for legibility.
 
+## Contrast
+
+Every text token meets WCAG AA (4.5:1) on the surfaces it is used on, in both themes. Check a new pair before adding it.
+
+- Small white text goes on `--vl-brand-strong` (5.16:1), never on `--vl-brand` (3.96:1 light, 3.12:1 dark). `--vl-brand` is for large text, marks and rules.
+- Focus is `--vl-ring`: a 2px page-colour gap, then a solid 2px `--vl-brand` ring (3:1 or more on every surface).
+- Outlines that identify a control (ghost buttons, text fields) use `--vl-border-control` (3:1 or more). `--vl-border` and `--vl-border-strong` are decorative hairlines.
+
 ## Diagrams
 
 Inline SVGs use short class names **scoped inside `.vl-figure`** (collision-safe): `.fill-1`…`.fill-6`/`.fill-s`, `.stroke-*`, `.solid-*`, `.txt-*`, `.edge`, `.edge-strong`, `.edge-d`, and `.dg-t` / `.dg-ink` / `.dg-center` text helpers. The arrow markers must exist once per page — copy this near the top of `<body>`:

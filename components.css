@@ -32,11 +32,12 @@
   background:var(--vl-brand-strong); color:var(--vl-on-brand);
   border-color:var(--vl-brand-strong);
 }
-.vl-btn--solid:hover{background:var(--vl-brand); border-color:var(--vl-brand)}
+/* hover darkens: white on the lighter vl-brand would fall below AA (3.96:1 light, 3.12:1 dark) */
+.vl-btn--solid:hover{background-image:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15))}
 
 .vl-btn--ghost{
   background:transparent; color:var(--vl-text);
-  border-color:var(--vl-border-strong);
+  border-color:var(--vl-border-control);
 }
 .vl-btn--ghost:hover{background:var(--vl-surface-2); border-color:var(--vl-text-muted)}
 
@@ -119,12 +120,12 @@
 
 /* --def : definition */
 .vl-callout--def{border-left-color:var(--vl-text-2); background:var(--vl-surface-2)}
-.vl-callout--def .vl-callout__icon{background:var(--vl-text-2)}
+.vl-callout--def .vl-callout__icon{background:var(--vl-text-2); color:var(--vl-surface)}   /* text-2 turns light in dark mode */
 .vl-callout--def .vl-callout__head{color:var(--vl-text-2)}
 
 /* --note : aside */
 .vl-callout--note{border-left-color:var(--vl-text-faint); background:var(--vl-surface-2)}
-.vl-callout--note .vl-callout__icon{background:var(--vl-text-faint)}
+.vl-callout--note .vl-callout__icon{background:var(--vl-text-faint); color:var(--vl-surface)}
 .vl-callout--note .vl-callout__head{color:var(--vl-text-muted)}
 
 /* ============================================================
@@ -1124,7 +1125,7 @@ table.vl-table--compact thead th{font-size:11px}
   min-height:4.8em; padding:var(--vl-space-2) var(--vl-space-3);
   font-family:var(--vl-font-sans); font-size:14.5px; line-height:1.5;
   color:var(--vl-text); background:var(--vl-surface);
-  border:1px solid var(--vl-border-strong); border-radius:var(--vl-radius);
+  border:1px solid var(--vl-border-control); border-radius:var(--vl-radius);
   resize:vertical; field-sizing:content;
 }
 .vl-field__input::placeholder{color:var(--vl-text-faint)}

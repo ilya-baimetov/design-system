@@ -51,7 +51,7 @@
   letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--vl-on-brand);
-  background:var(--vl-brand);
+  background:var(--vl-brand-strong);   /* small white text: 5.16:1 (on vl-brand it was 3.96:1 / 3.12:1) */
   padding:.3em .7em;
   border-radius:var(--vl-radius-sm);
 }
@@ -352,7 +352,7 @@
    slides.js wires the buttons. "notes" toggles .vl-deck--handout (PDF page
    1440x1080 with the note band, or 1440x900 slides only). The bar sits
    outside .vl-deck, so it disappears in Present (full screen) and in print.
-   The tools stay faint until hovered or focused; prev / count / next stay legible. */
+   The tools stay quieter (70%) until hovered or focused, still above 4.5:1; prev / count / next stay full strength. */
 .vl-deck__bar{
   position:fixed; z-index:70;
   top:clamp(10px,1.4vw,18px); right:clamp(10px,1.4vw,18px);
@@ -363,7 +363,7 @@
 .vl-deck__tools{
   display:flex; align-items:center; gap:2px;
   margin-left:2px; padding-left:4px; border-left:1px solid var(--vl-border);
-  opacity:.45; transition:opacity .2s ease;
+  opacity:.7; transition:opacity .2s ease;   /* faint but legible: 5.4:1 or more */
 }
 .vl-deck__bar:hover .vl-deck__tools,.vl-deck__bar:focus-within .vl-deck__tools{opacity:1}
 .vl-deck__ctl{

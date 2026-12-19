@@ -20,7 +20,7 @@
   text-rendering:optimizeLegibility;
 }
 
-::selection{background:var(--vl-brand); color:var(--vl-on-brand)}
+::selection{background:var(--vl-brand-strong); color:var(--vl-on-brand)}
 
 /* Accessible focus ring on interactive elements */
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
@@ -62,8 +62,9 @@
 
 .vl-prose p{margin:13px 0}
 .vl-prose .vl-lead, .vl-lead{font-size:18px; line-height:1.6; color:var(--vl-text-muted)}
-.vl-prose a{color:var(--vl-brand-text); text-decoration:none; text-underline-offset:2px}
-.vl-prose a:hover{text-decoration:underline}
+/* :not(.vl-btn): a button link in prose keeps its own colours (crimson on crimson was 1.54:1) */
+.vl-prose a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:none; text-underline-offset:2px}
+.vl-prose a:not(.vl-btn):hover{text-decoration:underline}
 .vl-prose strong{font-weight:700; color:var(--vl-text)}
 .vl-prose em{font-style:italic}
 
@@ -84,7 +85,7 @@
 .vl-prose sub,.vl-prose sup{font-size:.72em; line-height:0}
 
 a{color:var(--vl-brand-text)}                 /* links outside prose, too */
-a:hover{text-decoration:underline}
+a:not(.vl-btn):hover{text-decoration:underline}
 
 /* --- course migration additions --- */
 .vl-prose h2,.vl-prose h3{scroll-margin-top:24px}
