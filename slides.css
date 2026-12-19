@@ -47,7 +47,7 @@
   gap:.5em;
   font-family:var(--vl-font-display);
   font-weight:600;
-  font-size:clamp(12px,1.3vw,15px);
+  font-size:clamp(13.5px,1.3vw,15px);
   letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--vl-on-brand);
@@ -151,7 +151,7 @@
   padding:clamp(16px,2.4vw,28px) clamp(40px,7vw,100px);
   font-family:var(--vl-font-display);
   font-weight:600;
-  font-size:12px;
+  font-size:var(--vl-fs-label);
   letter-spacing:.1em;
   text-transform:uppercase;
   color:var(--vl-text-faint);
@@ -205,7 +205,7 @@
   background:transparent;
   color:var(--vl-brand);
   padding:0;
-  font-size:clamp(13px,1.5vw,17px);
+  font-size:clamp(13.5px,1.5vw,17px);
 }
 
 /* ---------------- Variant: two-column ---------------- */
@@ -321,7 +321,7 @@
   gap:.45em;
   font-family:var(--vl-font-display);
   font-weight:600;
-  font-size:13px;
+  font-size:var(--vl-fs-label);
   letter-spacing:.04em;
   text-transform:uppercase;
   color:var(--vl-text);
@@ -370,11 +370,12 @@
   display:inline-flex; align-items:center; justify-content:center; min-width:30px;
   padding:6px 10px; border:0; border-radius:var(--vl-radius-sm);
   background:transparent; color:var(--vl-text-2); cursor:pointer;
-  font-family:var(--vl-font-display); font-weight:600; font-size:12px; line-height:1;
+  font-family:var(--vl-font-display); font-weight:600; font-size:var(--vl-fs-label); line-height:1;
   letter-spacing:.05em; text-transform:uppercase; white-space:nowrap;
 }
 .vl-deck__ctl[data-vl-deck="prev"],.vl-deck__ctl[data-vl-deck="next"]{font-size:18px; padding:3px 8px}
 .vl-deck__ctl:hover{background:var(--vl-surface-3)}
+.vl-deck__ctl.vl-theme-toggle{min-width:0; width:36px; height:36px; padding:0; border:1px solid var(--vl-border-control); border-radius:50%}   /* the theme control is the round icon toggle */
 .vl-deck__ctl:disabled{opacity:.3; cursor:default; background:transparent}
 .vl-deck__ctl:focus-visible{outline:0; box-shadow:var(--vl-ring)}
 .vl-deck__ctl[aria-pressed="true"]{background:var(--vl-brand-soft); color:var(--vl-brand-text)}
@@ -382,15 +383,15 @@
 .vl-deck__ctl--solid:hover{background:var(--vl-brand-strong); filter:brightness(1.08)}
 .vl-deck__count{
   min-width:5.5em; padding:0 4px; text-align:center; white-space:nowrap;
-  font-family:var(--vl-font-mono); font-size:13px;
+  font-family:var(--vl-font-sans); font-size:var(--vl-fs-label);
   color:var(--vl-text-muted); font-variant-numeric:tabular-nums;
 }
 .vl-deck__count b{font-weight:600; color:var(--vl-text)}
 .vl-deck__part{
   margin-right:6px; font-family:var(--vl-font-display); font-weight:600;
-  font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--vl-brand-text);
+  font-size:var(--vl-fs-label); letter-spacing:.08em; text-transform:uppercase; color:var(--vl-brand-text);
 }
-.vl-deck__more{margin-left:8px; font-size:11px; color:var(--vl-text-faint)}
+.vl-deck__more{margin-left:8px; font-size:var(--vl-fs-label); color:var(--vl-text-faint)}
 @media (max-width:720px){
   .vl-deck__bar{top:auto; bottom:10px; left:10px; right:10px; justify-content:space-between}
   .vl-deck__tools{opacity:1}
@@ -457,7 +458,7 @@
    </div>                                                             */
 .vl-slide__source{
   flex:1 1 auto; min-width:0; margin:0; align-self:flex-end;
-  font-family:var(--vl-font-sans); font-weight:400; font-size:12px; line-height:1.4;
+  font-family:var(--vl-font-sans); font-weight:400; font-size:var(--vl-fs-label); line-height:1.4;
   letter-spacing:0; text-transform:none; color:var(--vl-text-muted);
   text-wrap:pretty;
 }
@@ -503,7 +504,7 @@
   padding-bottom:clamp(64px,6.6vw,96px);
   gap:var(--vl-space-3);
 }
-.vl-slide--present .vl-slide__kicker{font-size:clamp(13px,1.4vw,20px)}
+.vl-slide--present .vl-slide__kicker{font-size:clamp(13.5px,1.4vw,20px)}
 .vl-slide--present .vl-slide__title{font-size:clamp(36px,5vw,72px); line-height:1.02}
 .vl-slide--present.vl-slide--title .vl-slide__title{font-size:clamp(44px,6vw,86px); line-height:1.1}
 .vl-slide--present.vl-slide--title{justify-content:center}
@@ -543,9 +544,9 @@
      (about 16 px) without pushing tables and charts off a 393-px screen */
   .vl-slide.vl-slide--present{--vl-present-zoom:1.2 !important}
   /* tables in slides: tighter cells so four columns fit a 393-px screen */
-  .vl-slide table.vl-table{font-size:13px; line-height:1.35}
+  .vl-slide table.vl-table{font-size:var(--vl-fs-label); line-height:1.35}
   .vl-slide table.vl-table :is(th,td){padding:6px 7px}
-  .vl-slide table.vl-table thead th{font-size:10.5px; letter-spacing:.02em}
+  .vl-slide table.vl-table thead th{font-size:var(--vl-fs-label); letter-spacing:.02em}
 }
 
 /* ---------------- PDF: one slide per page at native 16:10 ----------------
@@ -580,7 +581,7 @@
   .vl-deck--handout .vl-slide--present .vl-slide__notes{font-size:20px; line-height:1.45}
   .vl-deck--handout .vl-slide__notes::before{
     content:"Note"; display:block; margin-bottom:6px;
-    font-family:var(--vl-font-display); font-weight:600; font-size:12px;
+    font-family:var(--vl-font-display); font-weight:600; font-size:var(--vl-fs-label);
     letter-spacing:.12em; text-transform:uppercase; color:var(--vl-brand-text);
   }
 }

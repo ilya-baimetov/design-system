@@ -5,13 +5,29 @@
    3-line init snippet that respects OS preference + localStorage).
    This file is first in the bundle, so the font @import stays valid.
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* Inter, self-hosted (OFL, rsms/inter 4.1, Latin subset, variable wght + opsz; licence in fonts/OFL.txt).
+   Google Fonts strips the character variants, and cv08 (capital I with serifs) is what keeps "AI" from reading as "Al".
+   Keep fonts/ beside theme.css. When theme.css is inlined into a single-file page the relative file is missing,
+   so the second source loads the same file from vibeloom.ai. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("fonts/inter-latin.woff2") format("woff2"), url("https://vibeloom.ai/assets/fonts/inter-latin.woff2") format("woff2")}
 
 :root{
   /* ---- type ---- */
   --vl-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --vl-font-display: "Oswald", "Arial Narrow", "Helvetica Neue Condensed", Impact, var(--vl-font-sans);
-  --vl-font-mono: "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  --vl-font-mono: "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Consolas, monospace;   /* code only: figures are Inter 600 tabular */
+  --vl-font-features: "cv08";   /* Inter: serifed capital I, so AI / Al and Ilya / llya differ */
+
+  /* ---- type scale (2026-12-11 legibility pass) ----
+     Nothing smaller than --vl-fs-label; Oswald only at 13.5px and up, uppercase, tracked.
+     Headings keep their display sizes. */
+  --vl-fs-label: 13.5px;   /* kickers, tags, captions, sources, chart text */
+  --vl-fs-small: 15px;     /* meta, notes, nav, tables, footer */
+  --vl-fs-body:  17px;     /* running text, line-height 1.6 */
+  --vl-fs-lead:  19px;     /* leads, short prose blocks */
 
   /* ---- brand: VibeLoom crimson ---- */
   --vl-crimson:      #e84057;
@@ -53,6 +69,7 @@
   /* ---- layout ---- */
   --vl-maxw:       880px;
   --vl-sidebar-w:  296px;
+  --vl-measure:    720px;   /* running-text line length: about 75 characters at 17px */
 
   /* ---- diagram category palette (rendered on a light canvas in BOTH themes) ----
      bg = light fill · ac = stroke / solid fill · tx = dark text on light fill   */

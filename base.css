@@ -14,10 +14,12 @@
   background:var(--vl-surface);
   color:var(--vl-text);
   font-family:var(--vl-font-sans);
-  font-size:16.5px;
-  line-height:1.65;
+  font-size:var(--vl-fs-body);
+  line-height:1.6;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
+  font-feature-settings:var(--vl-font-features);
+  font-optical-sizing:auto;
 }
 
 ::selection{background:var(--vl-brand-strong); color:var(--vl-on-brand)}
@@ -31,7 +33,7 @@
 
 /* ---------- Prose: rich content typography ----------
    Wrap article/markdown content in <… class="vl-prose"> */
-.vl-prose{color:var(--vl-text); font-family:var(--vl-font-sans); line-height:1.65}
+.vl-prose{color:var(--vl-text); font-family:var(--vl-font-sans); line-height:1.6}
 .vl-prose > :first-child{margin-top:0}
 
 .vl-prose h1,.vl-prose h2,.vl-prose h3{color:var(--vl-text)}
@@ -57,11 +59,11 @@
 .vl-prose h5{font-weight:700; font-size:14px; margin:20px 0 6px; color:var(--vl-text-2)}
 .vl-prose h6{
   font-family:var(--vl-font-display); text-transform:uppercase; letter-spacing:.08em;
-  font-size:12px; font-weight:600; color:var(--vl-text-faint); margin:18px 0 6px;
+  font-size:var(--vl-fs-label); font-weight:600; color:var(--vl-text-muted); margin:18px 0 6px;
 }
 
 .vl-prose p{margin:13px 0}
-.vl-prose .vl-lead, .vl-lead{font-size:18px; line-height:1.6; color:var(--vl-text-muted)}
+.vl-prose .vl-lead, .vl-lead{font-size:var(--vl-fs-lead); line-height:1.55; color:var(--vl-text-muted)}
 /* :not(.vl-btn): a button link in prose keeps its own colours (crimson on crimson was 1.54:1) */
 .vl-prose a:not(.vl-btn){color:var(--vl-brand-text); text-decoration:none; text-underline-offset:2px}
 .vl-prose a:not(.vl-btn):hover{text-decoration:underline}
@@ -81,11 +83,18 @@
 
 .vl-prose hr{border:none; border-top:1px solid var(--vl-border); margin:30px 0}
 .vl-prose img,.vl-prose svg{max-width:100%; height:auto}
-.vl-prose small{font-size:.82em; color:var(--vl-text-faint)}
-.vl-prose sub,.vl-prose sup{font-size:.72em; line-height:0}
+.vl-prose small{font-size:max(.82em,var(--vl-fs-label)); color:var(--vl-text-muted)}
+.vl-prose sub,.vl-prose sup{font-size:max(.72em,var(--vl-fs-label)); line-height:0}
 
 a{color:var(--vl-brand-text)}                 /* links outside prose, too */
 a:not(.vl-btn):hover{text-decoration:underline}
+
+/* ---------- Line length and wrapping (2026-12-11 legibility pass) ----------
+   Running text stops near 75 characters (--vl-measure), not at the 880px
+   container; headings and leads balance their lines, paragraphs avoid orphans. */
+.vl-prose :is(p,ul,ol,blockquote,dl){max-width:var(--vl-measure)}
+.vl-prose :is(h1,h2,h3,h4,h5,h6),.vl-lead{text-wrap:balance}
+.vl-prose :is(p:not(.vl-lead),li){text-wrap:pretty}
 
 /* --- course migration additions --- */
 .vl-prose h2,.vl-prose h3{scroll-margin-top:24px}
